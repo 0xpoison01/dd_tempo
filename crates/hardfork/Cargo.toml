@@ -1,0 +1,46 @@
+[package]
+name = "tempo-hardfork"
+description = "Tempo hardfork identifiers and activation schedules"
+
+version = "1.16.0"
+edition.workspace = true
+rust-version.workspace = true
+authors.workspace = true
+license.workspace = true
+homepage.workspace = true
+repository.workspace = true
+categories.workspace = true
+keywords.workspace = true
+publish = true
+
+[lints]
+workspace = true
+
+[dependencies]
+alloy-eips.workspace = true
+evm2 = { workspace = true, optional = true }
+alloy-hardforks.workspace = true
+alloy-primitives.workspace = true
+paste.workspace = true
+serde = { workspace = true, optional = true }
+
+[dev-dependencies]
+serde_json.workspace = true
+
+[features]
+default = ["std", "serde"]
+std = [
+    "alloy-eips/std",
+    "alloy-primitives/std",
+    "evm2?/std",
+    "serde?/std",
+    "serde_json/std",
+]
+serde = [
+    "dep:serde",
+    "alloy-eips/serde",
+    "alloy-hardforks/serde",
+    "alloy-primitives/serde",
+    "evm2?/serde",
+]
+evm = ["dep:evm2"]
